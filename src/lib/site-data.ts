@@ -1,18 +1,18 @@
-import stamped800 from "@/assets/stamped-decorative-800.webp.asset.json";
-import stamped1600 from "@/assets/stamped-decorative-1600.webp.asset.json";
-import stampedShare from "@/assets/stamped-decorative-share.jpg.asset.json";
-import sidewalk800 from "@/assets/sidewalk-extension-800.webp.asset.json";
-import sidewalk1600 from "@/assets/sidewalk-extension-1600.webp.asset.json";
-import sidewalkShare from "@/assets/sidewalk-extension-share.jpg.asset.json";
-import hotTub800 from "@/assets/hot-tub-pad-800.webp.asset.json";
-import hotTub1600 from "@/assets/hot-tub-pad-1600.webp.asset.json";
-import hotTubShare from "@/assets/hot-tub-pad-share.jpg.asset.json";
-import commercial800 from "@/assets/commercial-sidewalk-800.webp.asset.json";
-import commercial1600 from "@/assets/commercial-sidewalk-1600.webp.asset.json";
-import commercialShare from "@/assets/commercial-sidewalk-share.jpg.asset.json";
-import patio800 from "@/assets/patio-pad-800.webp.asset.json";
-import patio1600 from "@/assets/patio-pad-1600.webp.asset.json";
-import patioShare from "@/assets/patio-pad-share.jpg.asset.json";
+import stamped800 from "@/assets/stamped-decorative-800.webp";
+import stamped1600 from "@/assets/stamped-decorative-1600.webp";
+import stampedShare from "@/assets/stamped-decorative-share.jpg";
+import sidewalk800 from "@/assets/sidewalk-extension-800.webp";
+import sidewalk1600 from "@/assets/sidewalk-extension-1600.webp";
+import sidewalkShare from "@/assets/sidewalk-extension-share.jpg";
+import hotTub800 from "@/assets/hot-tub-pad-800.webp";
+import hotTub1600 from "@/assets/hot-tub-pad-1600.webp";
+import hotTubShare from "@/assets/hot-tub-pad-share.jpg";
+import commercial800 from "@/assets/commercial-sidewalk-800.webp";
+import commercial1600 from "@/assets/commercial-sidewalk-1600.webp";
+import commercialShare from "@/assets/commercial-sidewalk-share.jpg";
+import patio800 from "@/assets/patio-pad-800.webp";
+import patio1600 from "@/assets/patio-pad-1600.webp";
+import patioShare from "@/assets/patio-pad-share.jpg";
 
 export const business = {
   name: "Rymor Concrete Co.",
@@ -35,48 +35,48 @@ export type SiteImage = {
 
 export const images = {
   stamped: {
-    small: stamped800.url,
-    large: stamped1600.url,
+    small: stamped800,
+    large: stamped1600,
     largeWidth: 1600,
     width: 1600,
     height: 1198,
-    share: stampedShare.url,
+    share: stampedShare,
     alt: "Stamped decorative concrete patio with curved edges and concrete steps",
   },
   sidewalk: {
-    small: sidewalk800.url,
-    large: sidewalk1600.url,
+    small: sidewalk800,
+    large: sidewalk1600,
     largeWidth: 1106,
     width: 1106,
     height: 1475,
-    share: sidewalkShare.url,
+    share: sidewalkShare,
     alt: "New residential concrete sidewalk extension beside a home",
   },
   hotTub: {
-    small: hotTub800.url,
-    large: hotTub1600.url,
+    small: hotTub800,
+    large: hotTub1600,
     largeWidth: 1600,
     width: 1600,
     height: 1374,
-    share: hotTubShare.url,
+    share: hotTubShare,
     alt: "Freshly finished broom-textured concrete hot tub pad in a backyard",
   },
   commercial: {
-    small: commercial800.url,
-    large: commercial1600.url,
+    small: commercial800,
+    large: commercial1600,
     largeWidth: 960,
     width: 960,
     height: 1280,
-    share: commercialShare.url,
+    share: commercialShare,
     alt: "Commercial concrete sidewalk with a prepared basework area beyond it",
   },
   patio: {
-    small: patio800.url,
-    large: patio1600.url,
+    small: patio800,
+    large: patio1600,
     largeWidth: 1080,
     width: 1080,
     height: 810,
-    share: patioShare.url,
+    share: patioShare,
     alt: "Exposed aggregate concrete patio pad surrounding an outdoor seating area",
   },
 } satisfies Record<string, SiteImage>;

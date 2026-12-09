@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import logoWhite from "@/assets/rymor-logo-white.png.asset.json";
+import logoWhite from "@/assets/rymor-logo-white.png";
 import { agency, business, serviceAreas, serviceSections } from "@/lib/site-data";
 
 const quickLinks = [
@@ -40,7 +40,7 @@ export function SiteFooter() {
           <div>
             <Link to="/" aria-label="Rymor Concrete Co. home">
               <img
-                src={logoWhite.url}
+                src={logoWhite}
                 width="548"
                 height="236"
                 className="h-auto w-[190px]"

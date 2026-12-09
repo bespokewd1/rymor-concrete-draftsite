@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
-import logoCharcoal from "@/assets/rymor-logo-charcoal.png.asset.json";
-import logoWhite from "@/assets/rymor-logo-white.png.asset.json";
+import logoCharcoal from "@/assets/rymor-logo-charcoal.png";
+import logoWhite from "@/assets/rymor-logo-white.png";
 import { business, serviceSections } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +56,7 @@ export function SiteHeader() {
         <div className="site-container flex h-[84px] items-center justify-between gap-5 lg:h-[96px]">
           <Link to="/" aria-label="Rymor Concrete Co. home" className="relative z-50 shrink-0">
             <img
-              src={solid ? logoCharcoal.url : logoWhite.url}
+              src={solid ? logoCharcoal : logoWhite}
               width="548"
               height="236"
               className="h-auto w-[152px] sm:w-[174px]"
