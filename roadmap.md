@@ -6,3 +6,4 @@
 - [x] Connect and verify the quote-request form
 - [x] Add sitemap and structured business data
 - [x] Test navigation, mobile layout, gallery and form end to end
+- [x] Footer credit "Digital Marketing by Bespoke Web Design" links to bespokewebdesign.ca

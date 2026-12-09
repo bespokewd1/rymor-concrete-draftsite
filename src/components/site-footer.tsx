@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Facebook, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import logoWhite from "@/assets/rymor-logo-white.png.asset.json";
-import { business, serviceAreas, serviceSections } from "@/lib/site-data";
+import { agency, business, serviceAreas, serviceSections } from "@/lib/site-data";
 
 const quickLinks = [
   ["Home", "/"],
@@ -22,6 +22,16 @@ const pageSearchLinks = [
 const tagClass =
   "inline-flex border border-cream/20 px-3 py-2 text-xs leading-4 text-cream/65 transition-colors hover:border-orange hover:text-orange";
 
+const socialClass = "inline-flex size-11 items-center justify-center border border-cream/25";
+
+function GoogleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1a6.2 6.2 0 0 1 0-12.4c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.1 14.7 2 12 2a10 10 0 1 0 0 20c5.8 0 9.6-4 9.6-9.8 0-.7-.1-1.2-.2-1.7H12Z" />
+    </svg>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="bg-night pb-24 text-cream md:pb-0">
@@ -41,15 +51,29 @@ export function SiteFooter() {
             <p className="mt-6 max-w-xs text-sm leading-6 text-cream/60">
               Quality residential and commercial concrete services backed by over 20 years of industry experience.
             </p>
-            <a
-              href={business.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex size-11 items-center justify-center border border-cream/25 transition-colors hover:border-orange hover:bg-orange"
-              aria-label="Visit Rymor Concrete on Facebook"
-            >
-              <Facebook className="size-5" aria-hidden="true" />
-            </a>
+            <ul className="mt-7 flex gap-2" aria-label="Social profiles">
+              <li>
+                <a
+                  href={business.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${socialClass} transition-colors hover:border-orange hover:bg-orange`}
+                  aria-label="Visit Rymor Concrete on Facebook"
+                >
+                  <Facebook className="size-5" aria-hidden="true" />
+                </a>
+              </li>
+              {/* Not linked until the business supplies these profiles. */}
+              <li className={socialClass} aria-hidden="true" data-testid="social-static">
+                <Instagram className="size-5" />
+              </li>
+              <li className={socialClass} aria-hidden="true" data-testid="social-static">
+                <GoogleIcon className="size-5" />
+              </li>
+              <li className={socialClass} aria-hidden="true" data-testid="social-static">
+                <Linkedin className="size-5" />
+              </li>
+            </ul>
           </div>
 
           <div>
@@ -128,6 +152,16 @@ export function SiteFooter() {
           <p>© 2026 Rymor Concrete Co. All Rights Reserved.</p>
           <p>Residential & Commercial Concrete · Edmonton Region</p>
         </div>
+        <p className="mt-6 border-t border-cream/10 pt-5 text-center text-[11px] tracking-wide text-cream/40">
+          Digital Marketing by{" "}
+          {agency.url ? (
+            <a href={agency.url} target="_blank" rel="noopener" className="font-medium text-cream/60 underline-offset-4 transition-colors hover:text-orange hover:underline">
+              {agency.name}
+            </a>
+          ) : (
+            <span className="font-medium text-cream/60">{agency.name}</span>
+          )}
+        </p>
       </div>
     </footer>
   );

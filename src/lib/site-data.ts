@@ -159,3 +159,9 @@ export const reviews = [
     text: "We had Ryan and Morgan and their crew come out and do a cement pad for us. They did a fantastic job! Very quick, professional and friendly! I would recommend them for any cement job you need.",
   },
 ];
+
+// Footer credit; the name becomes a link once `url` is filled in.
+export const agency: { name: string; url: string } = {
+  name: "Bespoke Web Design",
+  url: "https://bespokewebdesign.ca",
+};
