@@ -17,13 +17,13 @@ export function PageHero({
   breadcrumb: string;
 }) {
   return (
-    <section className="relative flex min-h-[620px] items-end overflow-hidden bg-night pb-20 pt-40 text-cream sm:pb-24 lg:min-h-[700px]">
+    <section className="relative flex items-end overflow-hidden bg-night pb-16 pt-32 text-cream sm:pb-20 lg:min-h-[620px] lg:items-center lg:pb-20 lg:pt-44">
       <div className="absolute inset-0">
         <ResponsiveImage image={image} eager sizes="100vw" className="object-center" />
         <div className="hero-overlay absolute inset-0" />
       </div>
       <div className="site-container relative">
-        <nav className="mb-10 flex items-center gap-2 text-xs font-medium text-cream/60" aria-label="Breadcrumb">
+        <nav className="mb-8 flex items-center gap-2 text-xs font-medium text-cream/60" aria-label="Breadcrumb">
           <Link to="/" className="transition-colors hover:text-orange">Home</Link>
           <ChevronRight className="size-3" aria-hidden="true" />
           <span className="text-cream">{breadcrumb}</span>

@@ -61,7 +61,7 @@ const services = [
 function HomePage() {
   return (
     <>
-      <section className="relative flex min-h-[820px] items-end overflow-hidden bg-night pb-20 pt-40 text-cream sm:pb-24 lg:min-h-[900px] lg:pb-20">
+      <section className="relative flex items-end overflow-hidden bg-night pb-20 pt-36 text-cream sm:pb-24 lg:min-h-[820px] lg:items-center lg:pb-20 lg:pt-44">
         <div className="absolute inset-0">
           <ResponsiveImage image={images.stamped} eager sizes="100vw" className="object-[60%_center]" />
           <div className="hero-overlay absolute inset-0" />
