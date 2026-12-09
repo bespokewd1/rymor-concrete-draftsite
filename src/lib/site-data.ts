@@ -90,6 +90,16 @@ export const serviceAreas = [
   "Leduc",
 ];
 
+export const serviceSections = [
+  { id: "driveways-garages-steps", title: "Driveways, Garages & Steps", searchLabel: "Concrete Driveways, Garage Pads & Steps Edmonton" },
+  { id: "sidewalks-curbs-ramps", title: "Sidewalks, Curbs & Ramps", searchLabel: "Concrete Sidewalks, Curbs & Ramps Edmonton" },
+  { id: "commercial-concrete-slabs", title: "Commercial Concrete Slabs", searchLabel: "Commercial Concrete Slabs Edmonton" },
+  { id: "concrete-removal", title: "Concrete Removal", searchLabel: "Concrete Removal Edmonton" },
+  { id: "basework", title: "Basework", searchLabel: "Concrete Basework Edmonton" },
+] as const;
+
+export type ServiceSectionId = (typeof serviceSections)[number]["id"];
+
 export const projectCategories = [
   "All Projects",
   "Residential",

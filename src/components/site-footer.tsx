@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import logoWhite from "@/assets/rymor-logo-white.png.asset.json";
-import { business, serviceAreas } from "@/lib/site-data";
+import { business, serviceAreas, serviceSections } from "@/lib/site-data";
 
 const quickLinks = [
   ["Home", "/"],
@@ -11,13 +11,16 @@ const quickLinks = [
   ["Contact", "/contact"],
 ] as const;
 
-const serviceLinks = [
-  ["Driveways, Garages & Steps", "/residential-concrete"],
-  ["Sidewalks, Curbs & Ramps", "/services"],
-  ["Commercial Slabs", "/commercial-concrete"],
-  ["Concrete Removal", "/services"],
-  ["Basework", "/services"],
+const pageSearchLinks = [
+  ["Residential Concrete Contractor Edmonton", "/residential-concrete"],
+  ["Commercial Concrete Contractor Edmonton", "/commercial-concrete"],
+  ["Concrete Project Gallery Edmonton", "/projects"],
+  ["About Rymor Concrete Co.", "/about"],
+  ["Request a Concrete Quote", "/contact"],
 ] as const;
+
+const tagClass =
+  "inline-flex border border-cream/20 px-3 py-2 text-xs leading-4 text-cream/65 transition-colors hover:border-orange hover:text-orange";
 
 export function SiteFooter() {
   return (
@@ -65,10 +68,10 @@ export function SiteFooter() {
           <div>
             <h2 className="eyebrow text-orange">Services</h2>
             <ul className="mt-6 space-y-3">
-              {serviceLinks.map(([label, to]) => (
-                <li key={label}>
-                  <Link to={to} className="text-sm leading-5 text-cream/70 transition-colors hover:text-orange">
-                    {label}
+              {serviceSections.map((section) => (
+                <li key={section.id}>
+                  <Link to="/services" hash={section.id} className="text-sm leading-5 text-cream/70 transition-colors hover:text-orange">
+                    {section.title}
                   </Link>
                 </li>
               ))}
@@ -97,10 +100,29 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-b border-cream/15 py-7">
-          <p className="eyebrow mb-4 text-cream/40">Proudly serving</p>
-          <p className="text-sm leading-7 text-cream/60">{serviceAreas.join("  ·  ")}, Alberta</p>
-        </div>
+        <nav className="border-b border-cream/15 py-8" aria-label="Concrete services and service areas">
+          <h2 className="eyebrow mb-4 text-cream/40">Concrete services in the Edmonton area</h2>
+          <ul className="flex flex-wrap gap-2">
+            {serviceSections.map((section) => (
+              <li key={section.id}>
+                <Link to="/services" hash={section.id} className={tagClass}>{section.searchLabel}</Link>
+              </li>
+            ))}
+            {pageSearchLinks.map(([label, to]) => (
+              <li key={to}>
+                <Link to={to} className={tagClass}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="eyebrow mb-4 mt-8 text-cream/40">Proudly serving</h2>
+          <ul className="flex flex-wrap gap-2">
+            {serviceAreas.map((area) => (
+              <li key={area}>
+                <Link to="/services" className={tagClass}>Concrete Contractor {area}, AB</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="flex flex-col gap-2 pt-7 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Rymor Concrete Co. All Rights Reserved.</p>

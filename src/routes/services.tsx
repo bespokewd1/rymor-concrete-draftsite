@@ -4,7 +4,7 @@ import { CtaSection } from "@/components/cta-section";
 import { PageHero } from "@/components/page-hero";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { Reveal } from "@/components/reveal";
-import { images, type SiteImage } from "@/lib/site-data";
+import { images, type ServiceSectionId, type SiteImage } from "@/lib/site-data";
 import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
@@ -32,6 +32,7 @@ export const Route = createFileRoute("/services")({
 });
 
 const serviceDetails: {
+  id: ServiceSectionId;
   number: string;
   title: string;
   description: string;
@@ -39,6 +40,7 @@ const serviceDetails: {
   image: SiteImage;
 }[] = [
   {
+    id: "driveways-garages-steps",
     number: "01",
     title: "Driveways, Garages & Steps",
     description: "Improve the way your property looks and functions with professionally finished concrete driveways, garage floors and pads, and concrete steps. We work with homeowners to understand the project and deliver a finished surface suited to their needs.",
@@ -46,6 +48,7 @@ const serviceDetails: {
     image: images.stamped,
   },
   {
+    id: "sidewalks-curbs-ramps",
     number: "02",
     title: "Sidewalks, Curbs & Ramps",
     description: "From a new sidewalk extension to curbs and ramps, we provide concrete installations for residential and commercial properties. Our focus is a clean finish, practical layout, and dependable workmanship.",
@@ -53,6 +56,7 @@ const serviceDetails: {
     image: images.sidewalk,
   },
   {
+    id: "commercial-concrete-slabs",
     number: "03",
     title: "Commercial Concrete Slabs",
     description: "Rymor Concrete provides concrete slab solutions for commercial projects throughout the Edmonton region. We bring a professional, organized approach to every job, with careful attention to preparation and the final surface.",
@@ -60,6 +64,7 @@ const serviceDetails: {
     image: images.hotTub,
   },
   {
+    id: "concrete-removal",
     number: "04",
     title: "Concrete Removal",
     description: "Planning to replace aging or damaged concrete? We provide concrete removal as part of preparing for your next installation, helping clear the way for a fresh start.",
@@ -67,6 +72,7 @@ const serviceDetails: {
     image: images.commercial,
   },
   {
+    id: "basework",
     number: "05",
     title: "Basework",
     description: "A concrete project starts below the surface. Our basework services help prepare the project area before new concrete is placed, with attention to the specific needs of your site.",
@@ -95,7 +101,7 @@ function ServicesPage() {
           </div>
           <div className="space-y-20 lg:space-y-28">
             {serviceDetails.map((service, index) => (
-              <article key={service.title} className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
+              <article key={service.id} id={service.id} className="grid scroll-mt-28 items-center gap-9 lg:grid-cols-2 lg:gap-16">
                 <Reveal className={index % 2 ? "lg:order-2" : ""}>
                   <div className="aspect-[4/3] overflow-hidden bg-night">
                     <ResponsiveImage image={service.image} sizes="(max-width: 1024px) 100vw, 50vw" />

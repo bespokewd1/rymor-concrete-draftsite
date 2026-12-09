@@ -4,7 +4,6 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -116,17 +115,10 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function ScrollToTop() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
-  return null;
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <ScrollToTop />
       <SiteHeader />
       <main><Outlet /></main>
       <SiteFooter />

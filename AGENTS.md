@@ -33,3 +33,5 @@ use the editor.
 
 - Keep shared brand content and verified project media in `src/lib/site-data.ts`, so service claims and photo labels stay consistent across all seven public routes.
 - Quote requests use a validated `createServerFn` and server-side credentials; visitors never receive read access to submitted enquiries.
+- Page scroll and `#section` anchors are handled by the router's `scrollRestoration`; do not add a manual scroll-to-top effect, because returning `window.scrollTo()` from an effect crashed every navigation.
+- Service section ids live in `serviceSections` in `src/lib/site-data.ts`; the header dropdown, footer links and `/services` anchors all read from it so they cannot drift apart.

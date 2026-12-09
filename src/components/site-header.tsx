@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import logoCharcoal from "@/assets/rymor-logo-charcoal.png.asset.json";
 import logoWhite from "@/assets/rymor-logo-white.png.asset.json";
-import { business } from "@/lib/site-data";
+import { business, serviceSections } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -18,6 +18,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,7 +27,10 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -63,6 +67,56 @@ export function SiteHeader() {
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
             {navigation.map((item) => {
               const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+              if (item.to === "/services") {
+                const servicesActive = active || pathname === "/residential-concrete" || pathname === "/commercial-concrete";
+                const closeServices = () => setServicesOpen(false);
+                const itemClass = "block px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-card hover:text-orange focus-visible:bg-card focus-visible:text-orange";
+                return (
+                  <div
+                    key={item.to}
+                    className="relative"
+                    onMouseEnter={() => setServicesOpen(true)}
+                    onMouseLeave={closeServices}
+                    onFocus={() => setServicesOpen(true)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) closeServices();
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") closeServices();
+                    }}
+                  >
+                    <Link
+                      to="/services"
+                      aria-haspopup="true"
+                      aria-expanded={servicesOpen}
+                      onClick={closeServices}
+                      className={cn(
+                        "nav-link relative inline-flex items-center gap-1.5 py-3 text-[13px] font-semibold tracking-wide",
+                        servicesActive && "nav-link-active text-orange",
+                      )}
+                    >
+                      {item.label}
+                      <ChevronDown className={cn("size-3.5 transition-transform", servicesOpen && "rotate-180")} aria-hidden="true" />
+                    </Link>
+                    {servicesOpen ? (
+                      <div className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2">
+                        <div className="border border-ink/15 bg-background py-3 text-ink" data-testid="services-menu">
+                          <p className="eyebrow px-5 pb-2 pt-1 text-concrete">Our services</p>
+                          {serviceSections.map((section) => (
+                            <Link key={section.id} to="/services" hash={section.id} onClick={closeServices} className={itemClass}>
+                              {section.title}
+                            </Link>
+                          ))}
+                          <div className="mx-5 my-2 border-t border-ink/10" />
+                          <Link to="/residential-concrete" onClick={closeServices} className={itemClass}>Residential Concrete</Link>
+                          <Link to="/commercial-concrete" onClick={closeServices} className={itemClass}>Commercial Concrete</Link>
+                          <Link to="/services" onClick={closeServices} className={cn(itemClass, "font-semibold text-orange")}>View all services</Link>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={item.to}
