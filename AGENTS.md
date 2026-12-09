@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep shared brand content and verified project media in `src/lib/site-data.ts`, so service claims and photo labels stay consistent across all seven public routes.
+- Quote requests use a validated `createServerFn` and server-side credentials; visitors never receive read access to submitted enquiries.

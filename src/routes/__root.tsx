@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,23 +13,21 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteHeader } from "@/components/site-header";
+import { MobileContactBar, SiteFooter } from "@/components/site-footer";
+import { business, serviceAreas } from "@/lib/site-data";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="flex min-h-[75vh] items-center justify-center bg-background px-4 pb-20 pt-36">
+      <div className="max-w-xl text-center">
+        <p className="eyebrow text-orange">Error 404</p>
+        <h1 className="mt-5 font-display text-6xl font-semibold tracking-tight text-ink sm:text-7xl">Page not found</h1>
+        <p className="mt-5 text-base leading-7 text-concrete-dark">
+          The page you’re looking for doesn’t exist or has been moved.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+        <div className="mt-8">
+          <Link to="/" className="button-dark">Go home</Link>
         </div>
       </div>
     </div>
@@ -43,30 +42,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[75vh] items-center justify-center bg-background px-4 pb-20 pt-36">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">This page didn’t load</h1>
+        <p className="mt-4 text-sm leading-6 text-concrete-dark">
+          Something went wrong. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <button onClick={() => { router.invalidate(); reset(); }} className="button-dark">Try again</button>
+          <a href="/" className="button-outline-light !border-ink !text-ink">Go home</a>
         </div>
       </div>
     </div>
@@ -75,27 +59,43 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Rymor Concrete Co. | Edmonton Concrete Contractor" },
+      { name: "description", content: "Residential and commercial concrete services in Edmonton and surrounding Alberta communities." },
+      { name: "author", content: "Rymor Concrete Co." },
+      { property: "og:title", content: "Rymor Concrete Co." },
+      { property: "og:description", content: "Quality concrete work backed by over 20 years of industry experience." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Rymor Concrete Co." },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "GeneralContractor",
+          name: business.name,
+          description: "Residential and commercial concrete contractor serving Edmonton and surrounding Alberta communities.",
+          telephone: "+1-780-263-4949",
+          email: business.email,
+          foundingDate: "2024",
+          sameAs: [business.facebook],
+          areaServed: serviceAreas.map((area) => ({ "@type": "City", name: `${area}, Alberta` })),
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -107,9 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
+      <head><HeadContent /></head>
       <body>
         {children}
         <Scripts />
@@ -118,13 +116,21 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function ScrollToTop() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ScrollToTop />
+      <SiteHeader />
+      <main><Outlet /></main>
+      <SiteFooter />
+      <MobileContactBar />
     </QueryClientProvider>
   );
 }
